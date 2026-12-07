@@ -6,11 +6,11 @@ license: ''
 listing:
     - id: upcoming-training
       contents:
-       - "../training/ibdar26/index.qmd"
-       - "../training/immr26/index.qmd"
-       - "../training/iglmr26/index.qmd"
-       - "../training/isurr26/index.qmd"
-      fields: [title, description]
+       - "../training/ibdar27/index.qmd"
+       - "../training/immr27/index.qmd"
+       - "../training/iglmr27/index.qmd"
+       - "../training/isurr27/index.qmd"
+      fields: [title, subtitle, description]
       sort: "date"
       type: default
       categories: false

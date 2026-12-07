@@ -2,7 +2,7 @@
 title: "Introduction to Generalized Linear Models using R"
 author: "Mark Andrews"
 subtitle: '27-28 May, 2026'
-date: '27 June, 2026'
+date: '27 May, 2026'
 location: Online (Zoom)
 description: |
   This two-day course introduces you to generalized linear models (GLMs) in R,

@@ -6,6 +6,11 @@ Below is a list of academic publications, including articles, conference proceed
 
 
 ::: {.publications-list}
+-   Gibson, D., Smith, L., Andrews, M., & Ellerby, K. (2026). The Measure of
+    Adaptive Functioning for Secure Services – Development and initial
+    validation. Occupational Therapy in Mental Health. Advance online
+    publication. https://doi.org/10.1080/0164212X.2026.2700316.
+    \[[full text](https://www.tandfonline.com/doi/full/10.1080/0164212X.2026.2700316)\]
 -   Bolam, J., Diaz, J. A., Andrews, M., Coats, R. O., Philiastides, M. G.,
     Astill, S. L., & Delis, I. (2024). A drift diffusion model analysis of
     age-related impact on multisensory decision-making processes. Scientific
