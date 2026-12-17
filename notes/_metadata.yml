@@ -3,6 +3,9 @@ citation: true
 license: "CC BY-SA"
 appendix-cite-as: [bibtex, display]
 bibliography: references.bib
+# The 17th edition, fixed here so that new versions of Pandoc, which
+# have moved to the 18th, do not change the citations.
+csl: ../assets/chicago-author-date-17th.csl
 toc: true
 toc-depth: 1
 format:

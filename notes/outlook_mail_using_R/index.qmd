@@ -39,7 +39,7 @@ Below, we will see how we can send formatted html emails just as easily as plain
 
 ```{r}
 #| echo: false
-mailmerge_df <- readr::read_csv('
+mailmerge_df <- readr::read_csv(I('
 firstname,lastname,email,grade,feedback
 Alice, Ayers, alice@uni.edu, A+, alice_ayers.pdf
 Bob, Katt, bob@uni.edu, A+, bob_katt.pdf
@@ -48,7 +48,7 @@ Dorothy, Oz, dorothy@uni.edu, B+, dorothy_oz.pdf
 Jane, Doe, jane@uni.edu, B, jane_doe.pdf
 Mary, Betts, mary@uni.edu, B-, mary_betts.pdf
 Joe, Bloggs, joe@uni.edu, C, joe_bloggs.pdf 
-')
+'))
 ```
 
 If you have to send the same email to more than one recipient, you can use a vector of email address as the value of the `to` argument in `create_email`.

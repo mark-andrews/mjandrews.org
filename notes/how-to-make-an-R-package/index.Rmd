@@ -70,6 +70,7 @@ It can do this, but it will warn you that it is a bad idea.
 Normally, therefore, we would run the `create_package` command outside on an RStudio project, and make sure to choose a directory location for the R package that is not inside another RStudio project.
 
 ```{r, echo=F, results='hide'}
+fs::dir_create("~/code")
 if (fs::dir_exists("~/code/rdemopkg")) fs::dir_delete("~/code/rdemopkg")
 
 usethis::create_package("~/code/rdemopkg", rstudio = TRUE)
@@ -705,6 +706,11 @@ cat('```')
 ```
 We can now run all our package's tests by using the *Test Package* command from the the *Build* menu, whose keyboard shortcut is *Ctrl + Shift + T*.
 This runs the following `devtools` command, and the output will appear in the *Build* window (upper right)
+```{r, include=FALSE}
+# Without this, the progress spinner of testthat, meant for a terminal,
+# leaves a stray line in the output.
+options(testthat.default_reporter = testthat::ProgressReporter$new(update_interval = Inf))
+```
 ```{r, comment=''}
 devtools::test(".")
 ```

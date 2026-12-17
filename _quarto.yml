@@ -3,9 +3,6 @@ project:
   title: "mjandrews.org"
   output-dir: "../build"
 
-execute:
-  freeze: true
-
 website:
   search: false
   back-to-top-navigation: true

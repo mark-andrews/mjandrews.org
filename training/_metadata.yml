@@ -4,7 +4,7 @@ published-title: "Start Date"
 format:
   html:
     css: 
-      - "../../assets/courses.css"
+      - "../assets/courses.css"
     template-partials:
       - title-block.html
 

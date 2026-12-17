@@ -3,6 +3,8 @@ title: "Web scraping Wikipedia data tables into R data frames"
 author: "Mark Andrews"
 date: '2019, 1, 28, 12:00'
 categories: ["web scraping", "tidyverse", 'R']
+resources:
+  - english-districts.html
 description: Wikipedia provides a lot of very useful tables of data. The data, however,
   are in the form of html tables, rather than some easy to import format like csv.
   To get this table into, for example, an R data frame requires some web scraping
@@ -39,6 +41,8 @@ However, if we want to do data analysis using R on data in these tables, we must
 Here, we provide a worked example of how to do this. 
 
 For this example, the page we will work with is [List of English districts by population](https://en.wikipedia.org/wiki/List_of_English_districts_by_population), and in particular the [page version](https://en.wikipedia.org/w/index.php?title=List_of_English_districts_by_population&oldid=879013307) as of 28 January 2019 10:38 UTC.
+Wikipedia pages change, and even this old version is not fixed, because its population figures are filled in from current statistics whenever it is shown.
+We will therefore use a [copy of it](english-districts.html) saved on 17 December 2026, which is kept on this website, and whose figures are for 2025.
 
 Here's a screenshot of that page where we see the main table:
 ```{r}
@@ -66,15 +70,32 @@ library(stringr)
 The web scraping is relatively painless.
 In addition to the url of the webpage, we also need to know the [xpath](https://en.wikipedia.org/wiki/XPath) node of the table in the page. 
 This can be obtained using inspector tools in modern web-browsers, such as those provided by the DevTools in Chrome, see [here](https://developers.google.com/web/tools/chrome-devtools/inspect-styles/).
-On the webpage used in this example, there's actually just one html table, and we convert that to a [tibble](https://r4ds.had.co.nz/tibbles.html), although that final step is not strictly necessary.
+On the webpage used in this example, there's actually just one table of data, which is the one with the class `wikitable`, and we convert that to a [tibble](https://r4ds.had.co.nz/tibbles.html), although that final step is not strictly necessary.
 
 ```{r}
-webpage_url <- 'https://en.wikipedia.org/w/index.php?title=List_of_English_districts_by_population&oldid=879013307'
+#| eval: false
+webpage_url <- 'https://www.mjandrews.org/notes/scraping/english-districts.html'
 
 webpage_tables <- 
   webpage_url %>% 
   read_html() %>% 
-  html_nodes(xpath='//*[@id="mw-content-text"]/div/table') %>% 
+  html_nodes(xpath='//table[contains(@class, "wikitable")]') %>% 
+  html_table()
+
+Df <- webpage_tables[[1]] %>%   # There's only one table
+  as_tibble()
+```
+
+```{r}
+#| include: false
+# The same as the code above, but reading the copy kept with this note,
+# so that rendering the website does not depend on the deployed site.
+webpage_url <- 'english-districts.html'
+
+webpage_tables <- 
+  webpage_url %>% 
+  read_html() %>% 
+  html_nodes(xpath='//table[contains(@class, "wikitable")]') %>% 
   html_table()
 
 Df <- webpage_tables[[1]] %>%   # There's only one table
@@ -131,13 +152,6 @@ Df
 ```
 
 Next, we'll convert the `population` variable to an  `integer` variable by first removing the commas in their values.
-However, before doing that, in the [original permanent URL page](https://en.wikipedia.org/w/index.php?title=List_of_English_districts_by_population&oldid=879013307), we notice that some values in the *Population* column have `align="center"` as values.
-```{r}
-Df %>% filter(str_detect(population, 'align="center"'))
-```
-This is presumably just an typographic error. 
-We could remove these rows, but when we convert to integers, `population` values in these rows will be converted to `NA`.
-
 After we convert to integers, we'll drop `rank` entirely because it can be calculated easily from `population`.
 
 ```{r}
